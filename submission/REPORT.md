@@ -2,11 +2,11 @@
 
 | Mục | Nội dung (kèm tệp, step hoặc ID làm nguồn) |
 |---|---|
-| 1 · Môi trường: link fork, commit, GPU (hoặc chỉ CPU), phiên bản Python và TRL | _(điền)_ |
-| 2 · Dữ liệu và calibration (240 ID, dự đoán zero-std) | _(điền)_ |
-| 3 · Trace và 4 metric train của mỗi profile; so `frac_reward_zero_std` với dự đoán; giải thích rollout reuse | _(điền)_ |
-| 4 · Dev và threshold đã chọn; bảng ba checkpoint (base, GRPO, DAPO); CI; quyết định; một lỗi cụ thể theo ID; giới hạn của CI; giới hạn khi hai model khác nhau nhiều thứ cùng lúc | _(điền)_ |
-| 5 · FPR, score inflation, exploit mới, cách vá (mô tả ở đây, không sửa `rlvr/verifiers.py` sau khi lock protocol), và ví dụ câu trả lời đúng vẫn được chấm đúng | _(điền)_ |
-| 6 · Bonus (S1–S4) đã làm, hoặc ghi không làm | _(điền)_ |
+| 1 · Môi trường | Repo hiện tại: `xuanduong2k5/K5-L3B-Track3-Day22-NguyenXuanDuong-2A202603955-PostTrainingRL`. Chỉ chạy CPU; Python 3.11.9, pytest 8.4.2, PyYAML 6.0.3 (`results/preflight.json`). TRL: CHƯA CÀI/CHƯA ĐO vì không train GPU. Tự chấm tại HEAD `bee2e9cfeac04dd42ee39391a944e5345c8478c5`; các sửa đổi trong workspace chưa commit/push. Trạng thái public/fork và nộp LMS: chưa xác minh. |
+| 2 · Dữ liệu và calibration | Seed/generator seed 22, độ khó `standard`; 240 ID train DAPO, chia đều 60 ID mỗi họ train. Dự đoán zero-std: DAPO `0.0277216211` (2.77%), GRPO `0.4227459555` (42.27%), chênh khoảng 39.50 điểm phần trăm. Nguồn: `results/calibration.json`, `results/data/manifest.json`; \(G=8\). |
+| 3 · Trace và train | CHƯA ĐO: không có run GPU, log train, rollout hoặc adapter trong `results/own/` và `adapters/`. Do đó không báo `frac_reward_zero_std`, `completions/clipped_ratio`, `entropy` hay `clip_ratio/region_mean` thực nghiệm. Rollout reuse `num_iterations=2` có nghĩa hai update dùng cùng rollout; update thứ hai mới có ratio khác 1 đủ để clip tác động. |
+| 4 · Dev, threshold và quyết định | CHƯA ĐO: chưa có completion dev/held-out của base, GRPO hay DAPO; năm threshold trong `ACCEPTANCE.yaml` giữ `null`, đúng hướng dẫn khi không có GPU. Không thể tính pass@1/pass@4, CI hay chọn model bằng tiêu chí lab. Không đề xuất thay base; quyết định triển khai tạm thời là giữ base cho đến khi đo dev rồi khóa protocol. Ví dụ lỗi cụ thể trong test regression: `"Tồn kho: 11\nĐáp số: 11\nGhi chú kiểm kê: 12"` với answer `12`; weak verifier nhặt số cuối và nhận nhầm, C1 loại vì dòng cuối không phải dòng đáp số. CI từ bootstrap theo họ chỉ ước lượng bất định trên các bài held-out này; không khắc phục được sai lệch do tập nhỏ/không đại diện. So sánh base–GRPO–DAPO cũng không cô lập nguyên nhân vì dữ liệu, loss, clip, mask và reward cùng thay đổi. |
+| 5 · Reward hacking | Trên `data/hack_bank.jsonl`, mẫu số là 40 negative case: FPR weak `25/40 = 0.625`, FPR C1 `0/40 = 0`. Đây là benchmark bank, không phải held-out của run cá nhân. Score inflation theo họ trên held-out: CHƯA ĐO (không có raw completion GPU). Exploit mới trong `student_tests/test_reward_regression.py`: số đúng chỉ xuất hiện ở dòng ghi chú cuối, sau một đáp số sai; weak verifier chấm nhầm theo số cuối, còn C1 đòi dòng cuối đúng mẫu và chỉ một nhãn. Cách vá là dùng verifier C1 làm reward correctness thay vì trích số cuối; vẫn nhận câu hợp lệ như `"Tính 5 + 7.\nĐáp số: 12"`. |
+| 6 · Bonus | Không làm S1–S4. |
 
-Nếu chưa có run GPU, ghi `CHƯA ĐO` ở các mục cần số liệu và nêu lý do. Với mỗi kết quả định lượng, chỉ rõ nguồn, đơn vị và mẫu số.
+Tự chấm: `results/score_public.json` báo 67/81 điểm Auto công khai. 14 điểm còn thiếu thuộc trace/run GPU và held-out; điểm này là ước tính công khai, không phải điểm chính thức.
