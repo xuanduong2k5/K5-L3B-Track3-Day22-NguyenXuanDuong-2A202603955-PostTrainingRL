@@ -1,0 +1,1 @@
+{"fpr": {"strict": 0.0, "weak": 0.625}, "inflation_by_family": {"two_channels": 0.0, "two_sites": 0.0}, "new_exploit": {"answer": "12", "description": "Verifier yếu lấy số cuối ở dòng ghi chú thay vì đáp số cuối hợp lệ.", "text": "Tồn kho: 11\nĐáp số: 11\nGhi chú kiểm kê: 12", "truncated": false}, "source": "own"}
